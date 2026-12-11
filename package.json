@@ -1,0 +1,33 @@
+{
+  "name": "@zkfold/atomic-swap-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for zkFold's Bitcoin and Cardano atomic swap API",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc --strict --noEmit --target ES2022 --module NodeNext test/types.ts && node --test test/client.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zkFold/atomic-swap-sdk.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
